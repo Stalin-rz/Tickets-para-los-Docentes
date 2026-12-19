@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Servicios TIC para docentes | Ecuador</title>
+  <title>Servicios TICs para docentes | Ecuador</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5" integrity="sha384-7t++RelBZUKYuVklRj4VH35EUtPrDekGESbbngrE48HnxerJNvab7Fb1W+QhFvNa" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
   <style>
@@ -16,51 +16,75 @@
       background: rgb(2 6 23 / 60%);
     }
 
+    #admin-dialog.admin-fullscreen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      flex-direction: column;
+      border: 0;
+      border-radius: 0;
+    }
+
+    #admin-dialog.admin-fullscreen > .admin-dialog-content {
+      min-height: 0;
+      max-height: none;
+      flex: 1;
+    }
+
     @supports (height: 100dvh) {
       #request-dialog {
         max-height: calc(100dvh - 2rem);
       }
+
+      #admin-dialog.admin-fullscreen {
+        height: 100dvh;
+      }
     }
   </style>
 </head>
-<body class="flex min-h-screen flex-col bg-[#f7f8f5] text-slate-800">
-  <div class="h-1.5 bg-[linear-gradient(to_right,#075b96_0%,#075b96_70%,#f2bd52_70%,#f2bd52_100%)]" aria-hidden="true"></div>
+<body class="flex min-h-screen flex-col bg-[#f4f7fa] text-slate-800">
+  <div class="h-1.5 bg-[linear-gradient(to_right,#102a43_0%,#102a43_70%,#f2bd52_70%,#f2bd52_100%)]" aria-hidden="true"></div>
   <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-      <a href="#inicio" class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#075b96] focus:ring-offset-2">
-        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#075b96] text-amber-300 shadow-sm">
+      <a href="#inicio" class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#102a43] focus:ring-offset-2">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#102a43] text-amber-300 shadow-sm">
           <i class="fa-solid fa-book-open-reader text-xl" aria-hidden="true"></i>
         </span>
         <div>
           <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#a66a00]">Servicio para docentes</p>
-          <h1 class="text-base font-extrabold leading-tight text-[#075b96] sm:text-lg">Mesa de Servicios TICs</h1>
+          <h1 class="text-base font-extrabold leading-tight text-[#102a43] sm:text-lg">Mesa de Servicios TICs</h1>
         </div>
       </a>
       <nav aria-label="Navegación principal" class="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
-        <a href="#servicios" class="rounded-md hover:text-[#075b96] focus:outline-none focus:ring-2 focus:ring-[#075b96]">Servicios para docentes</a>
-        <a href="#orientacion" class="rounded-md hover:text-[#075b96] focus:outline-none focus:ring-2 focus:ring-[#075b96]">Cómo solicitar ayuda</a>
+        <a href="#servicios" class="rounded-md hover:text-[#102a43] focus:outline-none focus:ring-2 focus:ring-[#102a43]">Servicios para docentes</a>
+        <a href="#orientacion" class="rounded-md hover:text-[#102a43] focus:outline-none focus:ring-2 focus:ring-[#102a43]">Cómo solicitar ayuda</a>
       </nav>
-      <button type="button" data-open-request class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075b96] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#087bb5] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2">
+      <button type="button" data-open-request class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#102a43] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1b4965] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2">
         <i class="fa-solid fa-headset" aria-hidden="true"></i><span>Solicitar apoyo</span>
       </button>
     </div>
   </header>
 
   <main id="public-view" class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
-    <section id="inicio" aria-labelledby="hero-title" class="relative isolate overflow-hidden rounded-[2rem] bg-[#075b96] shadow-xl">
-      <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_15%,rgba(245,196,0,0.24),transparent_28%),linear-gradient(120deg,#075b96,#087bb5)]" aria-hidden="true"></div>
+    <section id="inicio" aria-labelledby="hero-title" class="relative isolate overflow-hidden rounded-[2rem] bg-[#102a43] shadow-xl">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_15%,rgba(245,196,0,0.24),transparent_28%),linear-gradient(120deg,#102a43,#1b4965)]" aria-hidden="true"></div>
       <div class="grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:px-14 lg:py-16">
         <div class="max-w-2xl">
           <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-200">
             <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Acompañamiento para docentes
           </span>
           <h2 id="hero-title" class="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">Tu vocación enseña. Nosotros te apoyamos con la tecnología.</h2>
-          <p class="mt-5 max-w-xl text-base leading-7 text-blue-100 sm:text-lg">Un espacio de soporte pensado para quienes enseñan: reporta inconvenientes con tu correo institucional, AMIE, SIEE, equipos o conectividad.</p>
-          <button type="button" data-open-request class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-bold text-[#075b96] shadow-lg transition hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#075b96] sm:w-auto">
+          <p class="mt-5 max-w-xl text-base leading-7 text-[#d9e4ef] sm:text-lg">Un espacio de soporte pensado para quienes enseñan: reporta inconvenientes con tu correo institucional, AMIE, SIEE, equipos o conectividad.</p>
+          <button type="button" data-open-request class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-bold text-[#102a43] shadow-lg transition hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#102a43] sm:w-auto">
             <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Crear solicitud de soporte
             <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
           </button>
-          <p class="mt-4 flex items-center gap-2 text-sm text-blue-100">
+          <p class="mt-4 flex items-center gap-2 text-sm text-[#d9e4ef]">
             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> No compartas contraseñas ni códigos de acceso.
           </p>
         </div>
@@ -69,11 +93,11 @@
           <div class="absolute -right-4 -top-5 h-24 w-24 rounded-full bg-amber-300/30 blur-2xl" aria-hidden="true"></div>
           <div class="relative rounded-3xl border border-white/20 bg-white/10 p-5 shadow-2xl backdrop-blur-sm sm:p-7">
             <div class="flex items-center gap-4">
-              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-300 text-2xl text-[#075b96]">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-300 text-2xl text-[#102a43]">
                 <i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i>
               </span>
               <div>
-                <p class="text-sm font-semibold text-blue-100">Herramientas para tu jornada</p>
+                <p class="text-sm font-semibold text-[#d9e4ef]">Herramientas para tu jornada</p>
                 <h3 class="text-xl font-extrabold text-white">Aula conectada</h3>
               </div>
             </div>
@@ -88,10 +112,10 @@
               </div>
               <div class="col-span-2 flex items-center justify-between rounded-2xl bg-white p-4">
                 <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-[#a66a00]">Apoyo TIC</p>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#a66a00]">Apoyo TICs</p>
                   <p class="mt-1 text-sm font-bold text-slate-800">Para que puedas enfocarte en enseñar.</p>
                 </div>
-                <i class="fa-solid fa-book-open text-2xl text-[#075b96]" aria-hidden="true"></i>
+                <i class="fa-solid fa-book-open text-2xl text-[#102a43]" aria-hidden="true"></i>
               </div>
             </div>
           </div>
@@ -107,7 +131,7 @@
       </div>
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-xl text-[#075b96]"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#edf3f8] text-xl text-[#102a43]"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
           <h3 class="mt-4 font-bold text-slate-900">Correo institucional</h3>
           <p class="mt-2 text-sm leading-6 text-slate-600">Reporta problemas de acceso o funcionamiento de tu cuenta docente.</p>
         </article>
@@ -117,19 +141,19 @@
           <p class="mt-2 text-sm leading-6 text-slate-600">Solicita orientación ante inconvenientes con el sistema.</p>
         </article>
         <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-700"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></span>
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#edf3f8] text-xl text-[#102a43]"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></span>
           <h3 class="mt-4 font-bold text-slate-900">SIEE</h3>
           <p class="mt-2 text-sm leading-6 text-slate-600">Cuéntanos si tienes dificultades al ingresar o usar la plataforma.</p>
         </article>
         <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-xl text-violet-700"><i class="fa-solid fa-computer" aria-hidden="true"></i></span>
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#edf3f8] text-xl text-[#102a43]"><i class="fa-solid fa-computer" aria-hidden="true"></i></span>
           <h3 class="mt-4 font-bold text-slate-900">Equipos y conectividad</h3>
           <p class="mt-2 text-sm leading-6 text-slate-600">Describe problemas técnicos que dificultan tus actividades de clase.</p>
         </article>
       </div>
-      <div class="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#eaf1f5] p-5 sm:flex-row sm:px-7">
+      <div class="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#edf3f8] p-5 sm:flex-row sm:px-7">
         <p class="text-sm leading-6 text-slate-700"><strong>¿Necesitas ayuda con otro servicio?</strong> También puedes describirlo en la solicitud.</p>
-        <button type="button" data-open-request class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#075b96] px-4 py-2.5 text-sm font-bold text-[#075b96] transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#075b96] sm:w-auto">
+        <button type="button" data-open-request class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#102a43] px-4 py-2.5 text-sm font-bold text-[#102a43] transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#102a43] sm:w-auto">
           <i class="fa-solid fa-message" aria-hidden="true"></i> Contar mi inconveniente
         </button>
       </div>
@@ -143,15 +167,15 @@
         </div>
         <div class="grid gap-3 sm:grid-cols-3">
           <div class="rounded-2xl bg-white p-4">
-            <span class="text-sm font-extrabold text-[#075b96]">01</span>
+            <span class="text-sm font-extrabold text-[#102a43]">01</span>
             <p class="mt-2 text-sm leading-6 text-slate-700">Indica la institución educativa donde trabajas.</p>
           </div>
           <div class="rounded-2xl bg-white p-4">
-            <span class="text-sm font-extrabold text-[#075b96]">02</span>
+            <span class="text-sm font-extrabold text-[#102a43]">02</span>
             <p class="mt-2 text-sm leading-6 text-slate-700">Escribe el correo institucional que presenta la falla.</p>
           </div>
           <div class="rounded-2xl bg-white p-4">
-            <span class="text-sm font-extrabold text-[#075b96]">03</span>
+            <span class="text-sm font-extrabold text-[#102a43]">03</span>
             <p class="mt-2 text-sm leading-6 text-slate-700">Describe qué ocurre, desde cuándo y en qué dispositivo.</p>
           </div>
         </div>
@@ -162,10 +186,10 @@
   <footer class="border-t border-slate-200 bg-white">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-sm text-slate-500 sm:flex-row sm:px-6">
       <div class="flex items-center gap-2">
-        <i class="fa-solid fa-heart text-rose-600" aria-hidden="true"></i>
+        <i class="fa-solid fa-heart text-[#102a43]" aria-hidden="true"></i>
         <span>Gracias por tu compromiso con la educación del Ecuador</span>
       </div>
-      <button type="button" id="open-admin" class="rounded-lg px-3 py-2 font-semibold text-[#075b96] hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-[#075b96]">Acceso para administradores</button>
+      <button type="button" id="open-admin" class="rounded-lg px-3 py-2 font-semibold text-[#102a43] hover:bg-[#edf3f8] focus:outline-none focus:ring-2 focus:ring-[#102a43]">Acceso para administradores</button>
     </div>
   </footer>
 
@@ -173,9 +197,9 @@
     <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-7">
       <div>
         <p class="text-xs font-bold uppercase tracking-wider text-[#a66a00]">Mesa de Servicios TICs</p>
-        <h2 id="dialog-title" class="mt-1 text-xl font-extrabold text-[#075b96]">Crear una solicitud</h2>
+        <h2 id="dialog-title" class="mt-1 text-xl font-extrabold text-[#102a43]">Crear una solicitud</h2>
       </div>
-      <button type="button" id="close-dialog" aria-label="Cerrar formulario" class="rounded-lg px-3 py-2 text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#075b96]">&times;</button>
+      <button type="button" id="close-dialog" aria-label="Cerrar formulario" class="rounded-lg px-3 py-2 text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#102a43]">&times;</button>
     </div>
 
     <form id="request-form" class="space-y-4 px-5 py-5 sm:px-7">
@@ -187,103 +211,212 @@
       <div class="grid gap-4 sm:grid-cols-2">
         <label class="block text-sm font-semibold text-slate-700">
           Nombre completo
-          <input name="name" autocomplete="name" required maxlength="100" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+          <input name="name" autocomplete="name" required maxlength="100" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
         </label>
         <label class="block text-sm font-semibold text-slate-700">
           Correo electrónico
-          <input name="email" type="email" autocomplete="email" required maxlength="254" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+          <input name="email" type="email" autocomplete="email" required maxlength="254" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
         </label>
       </div>
       <label class="block text-sm font-semibold text-slate-700">
         Institución educativa
-        <input name="school" autocomplete="organization" required maxlength="150" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+        <input name="school" autocomplete="organization" required maxlength="150" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
       </label>
       <label class="block text-sm font-semibold text-slate-700">
         Correo institucional afectado
-        <input name="institutionalEmail" type="email" autocomplete="username" required maxlength="254" aria-describedby="institutional-email-help" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+        <input name="institutionalEmail" type="email" autocomplete="username" required maxlength="254" aria-describedby="institutional-email-help" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
         <span id="institutional-email-help" class="mt-1 block font-normal text-slate-500">Ingresa la cuenta institucional que presenta el inconveniente.</span>
       </label>
       <label class="block text-sm font-semibold text-slate-700">
         Servicio relacionado
-        <select name="service" required class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+        <select name="service" required class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
           <option value="">Selecciona un servicio</option>
           <option>Correo institucional</option>
           <option>AMIE</option>
           <option>SIEE</option>
           <option>Equipo o conectividad</option>
-          <option>Otro servicio TIC</option>
+          <option>Otro servicio TICs</option>
         </select>
       </label>
       <label class="block text-sm font-semibold text-slate-700">
         Describe el requerimiento
-        <textarea name="description" required minlength="10" maxlength="1500" rows="4" placeholder="Indica qué sucede y desde cuándo. No incluyas contraseñas." class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100"></textarea>
+        <textarea name="description" required minlength="10" maxlength="1500" rows="4" placeholder="Indica qué sucede y desde cuándo. No incluyas contraseñas." class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]"></textarea>
       </label>
       <p class="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
         Usa un correo de contacto al que tengas acceso. Nunca compartas contraseñas ni códigos de acceso.
       </p>
       <div class="flex flex-col-reverse justify-end gap-3 pt-1 sm:flex-row">
         <button type="button" id="cancel-dialog" class="rounded-lg border border-slate-300 px-4 py-2.5 font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400">Cancelar</button>
-        <button type="submit" id="submit-request" class="rounded-lg bg-[#075b96] px-5 py-2.5 font-semibold text-white hover:bg-[#087bb5] focus:outline-none focus:ring-2 focus:ring-[#075b96] focus:ring-offset-2">Crear ticket</button>
+        <button type="submit" id="submit-request" class="rounded-lg bg-[#102a43] px-5 py-2.5 font-semibold text-white hover:bg-[#1b4965] focus:outline-none focus:ring-2 focus:ring-[#102a43] focus:ring-offset-2">Crear ticket</button>
       </div>
     </form>
 
     <section id="success-message" class="hidden px-5 py-8 text-center sm:px-7" aria-live="polite">
-      <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-2xl text-[#075b96]" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+      <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#d9e4ef] text-2xl text-[#102a43]" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
       <h3 class="mt-4 text-xl font-bold text-slate-900">Solicitud registrada</h3>
       <p class="mt-2 text-sm text-slate-600">Tu número de ticket es:</p>
-      <p id="ticket-number" class="mt-2 text-2xl font-extrabold text-[#075b96]"></p>
+      <p id="ticket-number" class="mt-2 text-2xl font-extrabold text-[#102a43]"></p>
       <p id="ticket-email-status" class="mt-2 text-sm text-slate-600"></p>
-      <button type="button" id="finish-dialog" class="mt-6 rounded-lg bg-[#075b96] px-5 py-2.5 font-semibold text-white hover:bg-[#087bb5] focus:outline-none focus:ring-2 focus:ring-[#075b96] focus:ring-offset-2">Entendido</button>
+      <button type="button" id="finish-dialog" class="mt-6 rounded-lg bg-[#102a43] px-5 py-2.5 font-semibold text-white hover:bg-[#1b4965] focus:outline-none focus:ring-2 focus:ring-[#102a43] focus:ring-offset-2">Entendido</button>
     </section>
   </dialog>
 
-  <dialog id="admin-dialog" aria-labelledby="admin-dialog-title" class="m-auto w-[calc(100%_-_2rem)] max-w-4xl rounded-2xl p-0 text-slate-800 shadow-2xl">
+  <dialog id="admin-dialog" aria-labelledby="admin-dialog-title" class="m-auto w-[calc(100%_-_1rem)] max-w-7xl rounded-2xl p-0 text-slate-800 shadow-2xl">
     <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-7">
       <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-[#a66a00]">Área restringida</p>
-        <h2 id="admin-dialog-title" class="mt-1 text-xl font-extrabold text-[#075b96]">Administración de tickets</h2>
+        <p class="text-xs font-bold uppercase tracking-wider text-[#a66a00]">Panel privado de gestión</p>
+        <h2 id="admin-dialog-title" class="mt-1 text-xl font-extrabold text-[#102a43]">ADMINISTRADORES</h2>
       </div>
-      <button type="button" id="close-admin" aria-label="Cerrar administración" class="rounded-lg px-3 py-2 text-xl leading-none text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#075b96]">&times;</button>
+      <button type="button" id="close-admin" aria-label="Cerrar administración" class="rounded-lg px-3 py-2 text-xl leading-none text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#102a43]">&times;</button>
     </div>
 
-    <div class="max-h-[calc(100vh_-_7rem)] overflow-y-auto p-5 sm:p-7">
+    <div class="admin-dialog-content max-h-[calc(100vh_-_7rem)] overflow-y-auto p-5 sm:p-7">
       <form id="admin-login" class="mx-auto max-w-md space-y-4">
         <p class="text-sm leading-6 text-slate-600">Inicia sesión con la cuenta autorizada para consultar y actualizar solicitudes.</p>
         <p id="admin-error" class="hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800" role="alert"></p>
         <label class="block text-sm font-semibold text-slate-700">
           Correo administrador
-          <input name="email" type="email" autocomplete="username" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+          <input name="email" type="email" autocomplete="username" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
         </label>
+        <div>
+          <label for="admin-login-password" class="block text-sm font-semibold text-slate-700">Contraseña</label>
+          <span class="relative mt-1.5 block">
+            <input id="admin-login-password" name="password" type="password" autocomplete="current-password" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-11 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
+            <button type="button" data-password-toggle aria-controls="admin-login-password" aria-label="Mostrar contraseña" aria-pressed="false" class="absolute inset-y-0 right-0 rounded-r-lg px-3 text-slate-500 hover:text-[#102a43] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#102a43]">
+              <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            </button>
+          </span>
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-[#102a43] px-5 py-2.5 font-semibold text-white hover:bg-[#1b4965] focus:outline-none focus:ring-2 focus:ring-[#102a43] focus:ring-offset-2">Ingresar</button>
+        <button type="button" id="show-admin-register" class="w-full rounded-lg border border-[#102a43] px-5 py-2.5 font-semibold text-[#102a43] hover:bg-[#edf3f8]">Registrarse como administrador</button>
+      </form>
+
+      <form id="admin-register" class="mx-auto hidden max-w-2xl space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="flex items-start gap-3 rounded-xl bg-[#edf3f8] p-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-lg text-[#102a43]" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
+          <div>
+            <h3 class="font-bold text-slate-900">Crear cuenta de administrador</h3>
+            <p class="mt-1 text-sm leading-6 text-slate-600">El primer administrador puede usar cualquier correo confirmado. Luego, solo se aceptan solicitudes con correo institucional del Ministerio terminado en <strong>@educacion.gob.ec</strong>, sujetas a aprobación.</p>
+          </div>
+        </div>
+        <p id="admin-register-status" class="hidden rounded-lg px-3 py-2 text-sm" role="status"></p>
         <label class="block text-sm font-semibold text-slate-700">
-          Contraseña
-          <input name="password" type="password" autocomplete="current-password" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+          Correo electrónico
+          <input name="email" type="email" autocomplete="email" required maxlength="254" title="El primer administrador puede usar cualquier correo; después se requiere @educacion.gob.ec" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
         </label>
-        <button type="submit" class="w-full rounded-lg bg-[#075b96] px-5 py-2.5 font-semibold text-white hover:bg-[#087bb5] focus:outline-none focus:ring-2 focus:ring-[#075b96] focus:ring-offset-2">Ingresar</button>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="admin-register-password" class="block text-sm font-semibold text-slate-700">Contraseña</label>
+            <span class="relative mt-1.5 block">
+              <input id="admin-register-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="72" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-11 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
+              <button type="button" data-password-toggle aria-controls="admin-register-password" aria-label="Mostrar contraseña" aria-pressed="false" class="absolute inset-y-0 right-0 rounded-r-lg px-3 text-slate-500 hover:text-[#102a43] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#102a43]">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </span>
+          </div>
+          <div>
+            <label for="admin-register-password-confirmation" class="block text-sm font-semibold text-slate-700">Confirmar contraseña</label>
+            <span class="relative mt-1.5 block">
+              <input id="admin-register-password-confirmation" name="passwordConfirmation" type="password" autocomplete="new-password" required minlength="12" maxlength="72" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-11 font-normal outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]">
+              <button type="button" data-password-toggle aria-controls="admin-register-password-confirmation" aria-label="Mostrar contraseña" aria-pressed="false" class="absolute inset-y-0 right-0 rounded-r-lg px-3 text-slate-500 hover:text-[#102a43] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#102a43]">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </span>
+          </div>
+        </div>
+        <div class="flex flex-col-reverse justify-end gap-3 pt-1 sm:flex-row">
+          <button type="button" id="show-admin-login" class="rounded-lg border border-slate-300 px-4 py-2.5 font-semibold text-slate-700 hover:bg-slate-50">Volver a ingresar</button>
+          <button type="submit" class="rounded-lg bg-[#102a43] px-5 py-2.5 font-semibold text-white hover:bg-[#1b4965] focus:outline-none focus:ring-2 focus:ring-[#102a43] focus:ring-offset-2">Crear cuenta y solicitar acceso</button>
+        </div>
       </form>
 
       <section id="admin-dashboard" class="hidden">
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">Solicitudes recibidas</h3>
+            <h3 class="text-lg font-bold text-slate-900">Resumen del servicio</h3>
             <p id="admin-account" class="text-sm text-slate-600"></p>
           </div>
           <div class="flex gap-2">
-            <button type="button" id="refresh-tickets" class="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50">Actualizar</button>
-            <button type="button" id="admin-signout" class="rounded-lg bg-slate-100 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-200">Salir</button>
+            <button type="button" id="refresh-tickets" class="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50">Actualizar panel</button>
+            <button type="button" id="admin-signout" class="whitespace-nowrap rounded-lg bg-slate-100 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-200"><i class="fa-solid fa-right-from-bracket mr-2" aria-hidden="true"></i>Salir de administrador</button>
           </div>
         </div>
-        <p id="ticket-list-status" class="mt-4 text-sm text-slate-600" role="status"></p>
-        <div id="ticket-list" class="mt-4 space-y-3"></div>
-        <section class="mt-8 border-t border-slate-200 pt-6">
-          <h3 class="text-lg font-bold text-slate-900">Archivos públicos del sitio</h3>
-          <p class="mt-1 text-sm leading-6 text-slate-600">Los archivos de esta carpeta serán públicos. No subas solicitudes, datos personales ni contraseñas.</p>
-          <form id="site-file-form" class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <input name="files" type="file" multiple webkitdirectory class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
-            <button type="submit" id="upload-site-files" class="rounded-lg bg-[#075b96] px-4 py-2.5 font-semibold text-white hover:bg-[#087bb5]">Subir archivos</button>
-          </form>
-          <p id="site-file-status" class="mt-2 text-sm text-slate-600" role="status"></p>
-          <ul id="site-file-list" class="mt-3 space-y-2"></ul>
-        </section>
+        <div class="mt-6 grid gap-5 lg:grid-cols-[15rem_minmax(0,1fr)]">
+          <aside class="h-fit rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <h4 class="px-3 py-2 text-sm font-bold uppercase tracking-wide text-slate-500">Panel de administración</h4>
+            <p id="admin-metrics-status" class="px-3 text-xs text-slate-600" role="status"></p>
+            <p id="admin-metrics-updated" class="px-3 pt-1 text-xs text-slate-500" role="status"></p>
+            <p class="px-3 pt-2 text-xs text-slate-500">Los tickets existentes conservan su estado; no se borran al cambiar de panel.</p>
+            <nav class="mt-3 space-y-1" aria-label="Secciones de administración">
+              <button type="button" data-ticket-status="new" aria-controls="ticket-management-section" aria-pressed="false" class="ticket-panel-button flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-[#102a43] hover:bg-[#edf3f8] focus:outline-none focus:ring-2 focus:ring-[#1b4965]">
+                <span>Nuevos</span><span id="ticket-count-new" class="rounded-full bg-white px-2 py-0.5 text-xs">—</span>
+              </button>
+              <button type="button" data-ticket-status="pending" aria-controls="ticket-management-section" aria-pressed="false" class="ticket-panel-button flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-amber-900 hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <span>Pendientes</span><span id="ticket-count-pending" class="rounded-full bg-white px-2 py-0.5 text-xs">—</span>
+              </button>
+              <button type="button" data-ticket-status="in_progress" aria-controls="ticket-management-section" aria-pressed="false" class="ticket-panel-button flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-indigo-900 hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <span>En proceso</span><span id="ticket-count-in-progress" class="rounded-full bg-white px-2 py-0.5 text-xs">—</span>
+              </button>
+              <button type="button" data-ticket-status="resolved" aria-controls="ticket-management-section" aria-pressed="false" class="ticket-panel-button flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-emerald-900 hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <span>Resueltos</span><span id="ticket-count-resolved" class="rounded-full bg-white px-2 py-0.5 text-xs">—</span>
+              </button>
+              <div class="my-2 border-t border-slate-200"></div>
+              <button type="button" data-admin-panel="completed" aria-controls="completed-ticket-section" aria-pressed="false" class="admin-panel-button w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-[#102a43] hover:bg-[#edf3f8] focus:outline-none focus:ring-2 focus:ring-[#1b4965]">Base de Tickets</button>
+              <button type="button" data-admin-panel="access" aria-controls="admin-access-section" aria-pressed="false" class="admin-panel-button w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-[#102a43] hover:bg-[#edf3f8] focus:outline-none focus:ring-2 focus:ring-[#1b4965]">Solicitudes de administrador</button>
+              <button type="button" data-admin-panel="files" aria-controls="site-files-section" aria-pressed="false" class="admin-panel-button w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-[#102a43] hover:bg-[#edf3f8] focus:outline-none focus:ring-2 focus:ring-[#1b4965]">Archivos públicos</button>
+            </nav>
+          </aside>
+          <main id="admin-panel-content" class="min-w-0">
+            <section id="admin-panel-placeholder" class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+              <h3 class="font-bold text-slate-800">Selecciona un panel del menú izquierdo</h3>
+              <p class="mt-1 text-sm text-slate-600">El contenido aparecerá aquí cuando presiones una opción.</p>
+            </section>
+            <section id="ticket-management-section" class="hidden">
+              <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">Gestión de tickets</h3>
+                  <p class="text-sm text-slate-600">Cada ticket aparece en una ficha desplegable con sus detalles y opciones para responder.</p>
+                </div>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  <label class="sr-only" for="admin-ticket-search">Buscar tickets</label>
+                  <input id="admin-ticket-search" type="search" placeholder="Buscar número, docente o institución" class="min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                  <label class="sr-only" for="admin-ticket-filter">Filtrar tickets por estado</label>
+                  <select id="admin-ticket-filter" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                    <option value="new">Nuevos</option>
+                    <option value="pending">Pendientes</option>
+                    <option value="in_progress">En proceso</option>
+                    <option value="resolved">Resueltos</option>
+                  </select>
+                </div>
+              </div>
+              <p id="ticket-list-status" class="mt-3 text-sm text-slate-600" role="status"></p>
+              <div id="ticket-list" class="mt-4 space-y-3"></div>
+              <button type="button" id="load-more-tickets" class="mt-4 hidden rounded-lg border border-[#102a43] px-4 py-2 font-semibold text-[#102a43] hover:bg-[#edf3f8]">Cargar más tickets</button>
+            </section>
+            <section id="completed-ticket-section" class="hidden">
+              <h3 class="text-lg font-bold text-slate-900">Base de Tickets</h3>
+              <p class="mt-1 text-sm text-slate-600">Aquí quedan registrados los tickets con una respuesta guardada para el docente.</p>
+              <p id="completed-ticket-list-status" class="mt-3 text-sm text-slate-600" role="status"></p>
+              <div id="completed-ticket-list" class="mt-4 space-y-3"></div>
+              <button type="button" id="load-more-completed-tickets" class="mt-4 hidden rounded-lg border border-[#102a43] px-4 py-2 font-semibold text-[#102a43] hover:bg-[#edf3f8]">Cargar más realizados</button>
+            </section>
+            <section id="admin-access-section" class="hidden">
+              <h3 class="text-lg font-bold text-slate-900">Solicitudes de acceso de administrador</h3>
+              <p id="admin-access-request-status" class="mt-2 text-sm text-slate-600" role="status"></p>
+              <div id="admin-access-request-list" class="mt-3 space-y-3"></div>
+            </section>
+            <section id="site-files-section" class="hidden">
+              <h3 class="text-lg font-bold text-slate-900">Archivos públicos del sitio</h3>
+              <p class="mt-1 text-sm leading-6 text-slate-600">Los archivos de esta carpeta serán públicos. No subas solicitudes, datos personales ni contraseñas.</p>
+              <form id="site-file-form" class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <input name="files" type="file" multiple webkitdirectory class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <button type="submit" id="upload-site-files" class="rounded-lg bg-[#102a43] px-4 py-2.5 font-semibold text-white hover:bg-[#1b4965]">Subir archivos</button>
+              </form>
+              <p id="site-file-status" class="mt-2 text-sm text-slate-600" role="status"></p>
+              <ul id="site-file-list" class="mt-3 space-y-2"></ul>
+            </section>
+          </main>
+        </div>
       </section>
     </div>
   </dialog>
@@ -310,14 +443,124 @@
 
     const adminDialog = document.querySelector("#admin-dialog");
     const adminLogin = document.querySelector("#admin-login");
+    const adminRegister = document.querySelector("#admin-register");
+    const adminRegisterStatus = document.querySelector("#admin-register-status");
     const adminDashboard = document.querySelector("#admin-dashboard");
     const adminError = document.querySelector("#admin-error");
+    const adminAccessRequestList = document.querySelector("#admin-access-request-list");
+    const adminAccessRequestStatus = document.querySelector("#admin-access-request-status");
+    const adminMetricsStatus = document.querySelector("#admin-metrics-status");
+    const adminMetricsUpdated = document.querySelector("#admin-metrics-updated");
+    const ticketCounts = {
+      new: document.querySelector("#ticket-count-new"),
+      pending: document.querySelector("#ticket-count-pending"),
+      inProgress: document.querySelector("#ticket-count-in-progress"),
+      resolved: document.querySelector("#ticket-count-resolved")
+    };
+    const ticketPanelButtons = document.querySelectorAll(".ticket-panel-button");
+    const adminPanelButtons = document.querySelectorAll(".admin-panel-button");
+    const adminPanelPlaceholder = document.querySelector("#admin-panel-placeholder");
+    const ticketManagementSection = document.querySelector("#ticket-management-section");
+    const completedTicketSection = document.querySelector("#completed-ticket-section");
+    const adminAccessSection = document.querySelector("#admin-access-section");
+    const siteFilesSection = document.querySelector("#site-files-section");
     const ticketList = document.querySelector("#ticket-list");
     const ticketListStatus = document.querySelector("#ticket-list-status");
+    const loadMoreTicketsButton = document.querySelector("#load-more-tickets");
+    const completedTicketList = document.querySelector("#completed-ticket-list");
+    const completedTicketListStatus = document.querySelector("#completed-ticket-list-status");
+    const loadMoreCompletedTicketsButton = document.querySelector("#load-more-completed-tickets");
+    const ticketSearch = document.querySelector("#admin-ticket-search");
+    const ticketFilter = document.querySelector("#admin-ticket-filter");
     const adminAccount = document.querySelector("#admin-account");
     const siteFileForm = document.querySelector("#site-file-form");
     const siteFileStatus = document.querySelector("#site-file-status");
     const siteFileList = document.querySelector("#site-file-list");
+    let recentTickets = [];
+    let ticketsFullyLoaded = false;
+    let ticketLoadInProgress = false;
+    let ticketLoadQueued = false;
+    let ticketResponseMigrationMissing = false;
+    let completedTickets = [];
+    let completedTicketCount = 0;
+    let completedTicketsFullyLoaded = false;
+    let completedTicketLoadInProgress = false;
+    const ticketPageSize = 50;
+
+    function setPasswordVisibility(toggle, isVisible) {
+      const passwordInput = document.getElementById(toggle.getAttribute("aria-controls"));
+      const icon = toggle.querySelector("i");
+      passwordInput.type = isVisible ? "text" : "password";
+      toggle.setAttribute("aria-pressed", String(isVisible));
+      toggle.setAttribute("aria-label", isVisible ? "Ocultar contraseña" : "Mostrar contraseña");
+      icon.classList.toggle("fa-eye", !isVisible);
+      icon.classList.toggle("fa-eye-slash", isVisible);
+    }
+
+    function setPanelButtonSelected(button, selected) {
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("bg-[#d9e4ef]", selected);
+      button.classList.toggle("ring-2", selected);
+      button.classList.toggle("ring-offset-2", selected);
+      button.classList.toggle("ring-[#1b4965]", selected);
+    }
+
+    function showAdminPanel(panelName) {
+      const panels = {
+        tickets: ticketManagementSection,
+        completed: completedTicketSection,
+        access: adminAccessSection,
+        files: siteFilesSection
+      };
+      adminPanelPlaceholder.classList.toggle("hidden", Boolean(panels[panelName]));
+      Object.entries(panels).forEach(([name, panel]) => {
+        panel.classList.toggle("hidden", name !== panelName);
+      });
+      ticketPanelButtons.forEach((button) => {
+        setPanelButtonSelected(button, panelName === "tickets" && button.dataset.ticketStatus === ticketFilter.value);
+      });
+      adminPanelButtons.forEach((button) => {
+        setPanelButtonSelected(button, button.dataset.adminPanel === panelName);
+      });
+    }
+
+    function openTicketPanel(status) {
+      ticketFilter.value = status;
+      showAdminPanel("tickets");
+      loadTickets();
+      ticketManagementSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function openAdminPanel(panelName) {
+      showAdminPanel(panelName);
+      const loaders = {
+        completed: loadCompletedTickets,
+        access: loadAdminAccessRequests,
+        files: loadSiteFiles
+      };
+      loaders[panelName]?.();
+      const panel = {
+        completed: completedTicketSection,
+        access: adminAccessSection,
+        files: siteFilesSection
+      }[panelName];
+      panel?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const passwordInput = document.getElementById(toggle.getAttribute("aria-controls"));
+        setPasswordVisibility(toggle, passwordInput.type === "password");
+      });
+    });
+
+    [adminLogin, adminRegister].forEach((form) => {
+      form.addEventListener("reset", () => {
+        form.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+          setPasswordVisibility(toggle, false);
+        });
+      });
+    });
 
     function showRequestError(message, fallbackUrl = "") {
       requestErrorText.textContent = message;
@@ -346,9 +589,9 @@
     });
 
     function createManualMailto(formData) {
-      const subject = `Solicitud de soporte TIC: ${formData.get("service")}`;
+      const subject = `Solicitud de soporte TICs: ${formData.get("service")}`;
       const body = [
-        "Solicitud de soporte TIC (envío manual; todavía no hay número de ticket)",
+        "Solicitud de soporte TICs (envío manual; todavía no hay número de ticket)",
         "",
         `Nombre: ${formData.get("name").trim()}`,
         `Correo de contacto: ${formData.get("email").trim()}`,
@@ -433,12 +676,54 @@
       adminError.classList.remove("hidden");
     }
 
+    function showExistingAdminAccount(email) {
+      adminRegister.classList.add("hidden");
+      adminLogin.classList.remove("hidden");
+      adminLogin.querySelector('input[name="email"]').value = email;
+      showAdminError("Ya existe una cuenta con este correo. Inicia sesión para continuar con esa cuenta.");
+    }
+
+    function showAdminRegisterStatus(message, isError = false) {
+      adminRegisterStatus.textContent = message;
+      adminRegisterStatus.className = `rounded-lg px-3 py-2 text-sm ${isError ? "bg-red-50 text-red-800" : "bg-[#edf3f8] text-[#102a43]"}`;
+    }
+
     function showAdminDashboard(user) {
       adminLogin.classList.add("hidden");
+      adminRegister.classList.add("hidden");
       adminDashboard.classList.remove("hidden");
+      adminDialog.classList.remove("max-w-2xl", "max-w-7xl");
+      adminDialog.classList.add("admin-fullscreen");
       adminAccount.textContent = user.email;
-      loadTickets();
-      loadSiteFiles();
+      refreshAdminDashboard();
+    }
+
+    async function requestAdminAccess() {
+      adminRegister.classList.add("hidden");
+      const { data: accessStatus, error } = await supabaseClient.rpc("request_admin_access");
+      const { error: signOutError } = await supabaseClient.auth.signOut();
+      adminLogin.classList.remove("hidden");
+      if (signOutError) {
+        showAdminError("No se pudo cerrar la sesión después de enviar la solicitud. Cierra sesión manualmente.");
+        return;
+      }
+      if (error) {
+        showAdminError("No se pudo enviar la solicitud. Confirma tu correo institucional e inténtalo nuevamente.");
+        return;
+      }
+      if (accessStatus === "approved") {
+        showAdminError("Eres el primer administrador registrado. Ingresa nuevamente para administrar las solicitudes.");
+        return;
+      }
+      if (accessStatus !== "pending") {
+        showAdminError("No se recibió una respuesta válida al solicitar acceso. Inténtalo nuevamente.");
+        return;
+      }
+      if (accessStatus === "ineligible") {
+        showAdminError("Solo la primera cuenta registrada puede usar cualquier correo. Para las demás se requiere un correo institucional @educacion.gob.ec.");
+        return;
+      }
+      showAdminError("Tu solicitud fue enviada. Un administrador existente debe aprobarla antes de que puedas ingresar.");
     }
 
     async function restoreAdminSession() {
@@ -454,35 +739,315 @@
       const user = data.session?.user;
       if (user) {
         const { data: isAdmin, error: permissionError } = await supabaseClient.rpc("is_ticket_admin");
-        if (!permissionError && isAdmin === true) {
+        if (permissionError) {
+          showAdminError("No se pudo verificar el permiso de administrador. Intenta nuevamente más tarde.");
+          return;
+        }
+        if (isAdmin === true) {
           showAdminDashboard(user);
           return;
         }
-        await supabaseClient.auth.signOut();
-        adminLogin.classList.remove("hidden");
-        showAdminError("Esta cuenta no está autorizada para administrar tickets.");
+        await requestAdminAccess();
       }
     }
 
-    async function loadTickets() {
-      ticketList.replaceChildren();
-      ticketListStatus.textContent = "Cargando solicitudes...";
-      const { data, error } = await supabaseClient
-        .from("support_tickets")
-        .select("id, ticket_number, name, contact_email, school, institutional_email, service, description, status, resolution_notes, created_at")
-        .order("created_at", { ascending: false })
-        .limit(50);
-
+    async function loadAdminAccessRequests() {
+      adminAccessRequestList.replaceChildren();
+      adminAccessRequestStatus.textContent = "Cargando solicitudes de acceso...";
+      const { data, error } = await supabaseClient.rpc("list_admin_access_requests");
       if (error) {
-        ticketListStatus.textContent = "No se pudieron cargar las solicitudes. Verifica que tu cuenta esté autorizada.";
+        adminAccessRequestStatus.textContent = "No se pudieron cargar las solicitudes de acceso.";
         return;
       }
       if (!data.length) {
-        ticketListStatus.textContent = "Todavía no hay solicitudes.";
+        adminAccessRequestStatus.textContent = "No hay solicitudes pendientes.";
         return;
       }
-      ticketListStatus.textContent = `${data.length} solicitudes recientes`;
-      data.forEach((ticket) => ticketList.append(createTicketCard(ticket)));
+      adminAccessRequestStatus.textContent = `${data.length} solicitudes pendientes`;
+      data.forEach((request) => {
+        const card = document.createElement("article");
+        card.className = "flex flex-col justify-between gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center";
+        const email = document.createElement("p");
+        email.className = "font-semibold text-slate-800";
+        email.textContent = request.email;
+        const actions = document.createElement("div");
+        actions.className = "flex gap-2";
+        for (const decision of [
+          { approved: true, label: "Aprobar", styles: "bg-[#102a43] text-white hover:bg-[#1b4965]" },
+          { approved: false, label: "Rechazar", styles: "border border-slate-300 text-slate-700 hover:bg-slate-50" }
+        ]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `rounded-lg px-3 py-2 text-sm font-semibold ${decision.styles}`;
+          button.textContent = decision.label;
+          button.addEventListener("click", async () => {
+            button.disabled = true;
+            const { error: decisionError } = await supabaseClient.rpc("decide_admin_access_request", {
+              p_user_id: request.user_id,
+              p_approve: decision.approved
+            });
+            if (decisionError) {
+              adminAccessRequestStatus.textContent = `No se pudo ${decision.approved ? "aprobar" : "rechazar"} la solicitud.`;
+              button.disabled = false;
+              return;
+            }
+            await loadAdminAccessRequests();
+          });
+          actions.append(button);
+        }
+        card.append(email, actions);
+        adminAccessRequestList.append(card);
+      });
+    }
+
+    async function loadTickets(loadMore = false) {
+      if (ticketLoadInProgress) {
+        if (!loadMore) ticketLoadQueued = true;
+        return;
+      }
+      if (loadMore && ticketsFullyLoaded) return;
+      ticketLoadInProgress = true;
+      loadMoreTicketsButton.disabled = true;
+      const selectedStatus = ticketFilter.value;
+      if (!loadMore) {
+        recentTickets = [];
+        ticketsFullyLoaded = false;
+        ticketList.replaceChildren();
+        loadMoreTicketsButton.classList.add("hidden");
+        ticketListStatus.textContent = "Cargando solicitudes...";
+      } else {
+        ticketListStatus.textContent = "Cargando más solicitudes...";
+      }
+
+      const offset = recentTickets.length;
+      const ticketColumns = "id, ticket_number, name, contact_email, school, institutional_email, service, description, status, resolution_notes, admin_response, assigned_admin_email, created_at";
+      const ticketColumnsWithoutResponse = "id, ticket_number, name, contact_email, school, institutional_email, service, description, status, resolution_notes, assigned_admin_email, created_at";
+      const queryTickets = (columns) => {
+        let query = supabaseClient
+          .from("support_tickets")
+          .select(columns, { count: "exact" });
+        query = query.eq("status", selectedStatus);
+        return query
+          .order("created_at", { ascending: false })
+          .range(offset, offset + ticketPageSize - 1);
+      };
+      let result;
+      try {
+        result = await queryTickets(ticketResponseMigrationMissing ? ticketColumnsWithoutResponse : ticketColumns);
+        if (result.error && !ticketResponseMigrationMissing &&
+          ["42703", "PGRST204"].includes(result.error.code) &&
+          result.error.message?.toLowerCase().includes("admin_response")) {
+          ticketResponseMigrationMissing = true;
+          result = await queryTickets(ticketColumnsWithoutResponse);
+        }
+      } catch (error) {
+        console.error("No se pudieron cargar los tickets:", error);
+        if (!loadMore) {
+          recentTickets = [];
+          ticketsFullyLoaded = true;
+        }
+        loadMoreTicketsButton.classList.toggle("hidden", ticketsFullyLoaded || !recentTickets.length);
+        ticketListStatus.textContent = `No se pudieron cargar los tickets. ${error.message || "Verifica tu conexión y los permisos de administrador."}`;
+        return;
+      } finally {
+        ticketLoadInProgress = false;
+        loadMoreTicketsButton.disabled = false;
+        if (ticketLoadQueued) {
+          ticketLoadQueued = false;
+          setTimeout(() => loadTickets(), 0);
+        }
+      }
+
+      const { data, count, error } = result;
+      if (error) {
+        if (!loadMore) {
+          recentTickets = [];
+          ticketsFullyLoaded = true;
+        }
+        loadMoreTicketsButton.classList.toggle("hidden", ticketsFullyLoaded || !recentTickets.length);
+        console.error("Error de Supabase al cargar tickets:", error);
+        ticketListStatus.textContent = `No se pudieron cargar los tickets${error.code ? ` (${error.code})` : ""}: ${error.message || "Verifica que tu cuenta esté autorizada."}`;
+        return;
+      }
+      recentTickets = loadMore ? [...recentTickets, ...data] : data;
+      ticketsFullyLoaded = count === null
+        ? data.length < ticketPageSize
+        : recentTickets.length >= count;
+      renderTickets();
+    }
+
+    function renderTickets() {
+      ticketList.replaceChildren();
+      loadMoreTicketsButton.classList.toggle("hidden", ticketsFullyLoaded || !recentTickets.length);
+      const responseMigrationNotice = ticketResponseMigrationMissing
+        ? " Para habilitar las respuestas guardadas, aplica supabase/migrations/20261219020000_admin_responses.sql en Supabase."
+        : "";
+      if (!recentTickets.length) {
+        const statusNames = {
+          new: "nuevos",
+          pending: "pendientes",
+          in_progress: "en proceso",
+          resolved: "resueltos"
+        };
+        ticketListStatus.textContent = `No hay tickets ${statusNames[ticketFilter.value]} asignados a esta cuenta.${responseMigrationNotice}`;
+        return;
+      }
+      const selectedStatus = ticketFilter.value;
+      const searchTerm = ticketSearch.value.trim().toLowerCase();
+      const filteredTickets = recentTickets.filter((ticket) => {
+        const matchesStatus = ticket.status === selectedStatus;
+        const searchableText = [
+          ticket.ticket_number,
+          ticket.name,
+          ticket.contact_email,
+          ticket.school,
+          ticket.institutional_email,
+          ticket.service
+        ].join(" ").toLowerCase();
+        return matchesStatus && searchableText.includes(searchTerm);
+      });
+      ticketListStatus.textContent = (filteredTickets.length
+        ? `Mostrando ${filteredTickets.length} de ${recentTickets.length} tickets cargados${ticketsFullyLoaded ? "." : ". Carga más para ver todos."}`
+        : ticketsFullyLoaded
+          ? "No hay tickets que coincidan con el filtro."
+          : "No hay coincidencias entre los tickets cargados. Carga más para buscar en los demás.") + responseMigrationNotice;
+      filteredTickets.forEach((ticket) => ticketList.append(createTicketCard(ticket)));
+    }
+
+    async function loadCompletedTickets(loadMore = false) {
+      if (completedTicketLoadInProgress || (loadMore && completedTicketsFullyLoaded)) return;
+      completedTicketLoadInProgress = true;
+      loadMoreCompletedTicketsButton.disabled = true;
+      if (!loadMore) {
+        completedTickets = [];
+        completedTicketsFullyLoaded = false;
+        completedTicketList.replaceChildren();
+        loadMoreCompletedTicketsButton.classList.add("hidden");
+        completedTicketListStatus.textContent = "Cargando tickets respondidos...";
+      } else {
+        completedTicketListStatus.textContent = "Cargando más tickets respondidos...";
+      }
+
+      const offset = completedTickets.length;
+      let result;
+      try {
+        result = await supabaseClient
+          .from("support_tickets")
+          .select("id, ticket_number, name, contact_email, school, service, status, admin_response, assigned_admin_email, created_at", { count: "exact" })
+          .neq("admin_response", "")
+          .order("created_at", { ascending: false })
+          .range(offset, offset + ticketPageSize - 1);
+      } catch (error) {
+        console.error("No se pudo cargar la Base de Tickets:", error);
+        if (!loadMore) {
+          completedTickets = [];
+          completedTicketsFullyLoaded = true;
+        }
+        completedTicketListStatus.textContent = `No se pudo cargar la Base de Tickets. ${error.message || "Verifica la conexión y los permisos de administrador."}`;
+        return;
+      } finally {
+        completedTicketLoadInProgress = false;
+        loadMoreCompletedTicketsButton.disabled = false;
+      }
+
+      const { data, count, error } = result;
+      if (error) {
+        if (!loadMore) {
+          completedTickets = [];
+          completedTicketsFullyLoaded = true;
+        }
+        console.error("Error de Supabase al cargar la Base de Tickets:", error);
+        completedTicketListStatus.textContent = ["42703", "PGRST204"].includes(error.code) &&
+          error.message?.toLowerCase().includes("admin_response")
+          ? "Aplica supabase/migrations/20261219020000_admin_responses.sql en Supabase para habilitar este panel."
+          : `No se pudo cargar la Base de Tickets${error.code ? ` (${error.code})` : ""}: ${error.message || "Verifica los permisos de administrador."}`;
+        return;
+      }
+
+      completedTickets = loadMore ? [...completedTickets, ...data] : data;
+      completedTicketCount = count ?? completedTickets.length;
+      completedTicketsFullyLoaded = count === null
+        ? data.length < ticketPageSize
+        : completedTickets.length >= count;
+      renderCompletedTickets();
+    }
+
+    function renderCompletedTickets() {
+      completedTicketList.replaceChildren();
+      loadMoreCompletedTicketsButton.classList.toggle("hidden", completedTicketsFullyLoaded || !completedTickets.length);
+      if (!completedTickets.length) {
+        completedTicketListStatus.textContent = "Todavía no hay tickets con respuestas guardadas.";
+        return;
+      }
+      completedTicketListStatus.textContent = `Mostrando ${completedTickets.length} de ${completedTicketCount} tickets respondidos${completedTicketsFullyLoaded ? "." : ". Carga más para ver todos."}`;
+      completedTickets.forEach((ticket) => {
+        const card = document.createElement("article");
+        card.className = "rounded-xl border border-emerald-200 bg-white p-4 shadow-sm";
+        const heading = document.createElement("div");
+        heading.className = "flex flex-col justify-between gap-1 sm:flex-row sm:items-center";
+        const title = document.createElement("h4");
+        title.className = "font-bold text-[#102a43]";
+        title.textContent = `${ticket.ticket_number} · ${ticket.name}`;
+        const status = document.createElement("span");
+        status.className = "text-sm font-semibold text-emerald-700";
+        status.textContent = {
+          new: "Nuevo",
+          pending: "Pendiente",
+          in_progress: "En proceso",
+          resolved: "Resuelto"
+        }[ticket.status] || ticket.status;
+        heading.append(title, status);
+        const details = document.createElement("p");
+        details.className = "mt-1 text-xs text-slate-500";
+        details.textContent = `${ticket.contact_email} · ${ticket.school} · Asignado a: ${ticket.assigned_admin_email || "Sin asignar"} · ${new Date(ticket.created_at).toLocaleString("es-EC")}`;
+        const response = document.createElement("p");
+        response.className = "mt-3 whitespace-pre-wrap break-words rounded-lg bg-[#edf3f8] p-3 text-sm text-slate-800";
+        response.textContent = ticket.admin_response;
+        card.append(heading, details, response);
+        completedTicketList.append(card);
+      });
+    }
+
+    async function loadTicketMetrics() {
+      adminMetricsStatus.textContent = "Actualizando conteos...";
+      adminMetricsUpdated.textContent = "";
+      Object.values(ticketCounts).forEach((countElement) => {
+        countElement.textContent = "—";
+      });
+      const statuses = [
+        ["new", "new"],
+        ["pending", "pending"],
+        ["inProgress", "in_progress"],
+        ["resolved", "resolved"]
+      ];
+      const counts = await Promise.all(statuses.map(async ([key, status]) => {
+        let query = supabaseClient
+          .from("support_tickets")
+          .select("id", { count: "exact", head: true });
+        if (status) query = query.eq("status", status);
+        const result = await query;
+        return { key, count: result.count, error: result.error };
+      }));
+      const failedCount = counts.find((result) => result.error);
+      if (failedCount) {
+        adminMetricsStatus.textContent = "No se pudieron cargar los conteos de tickets.";
+        return;
+      }
+      counts.forEach(({ key, count }) => {
+        ticketCounts[key].textContent = new Intl.NumberFormat("es-EC").format(count ?? 0);
+      });
+      adminMetricsStatus.textContent = "";
+      adminMetricsUpdated.textContent = `Actualizado: ${new Date().toLocaleString("es-EC")}`;
+    }
+
+    async function refreshAdminDashboard() {
+      await Promise.all([
+        loadTicketMetrics(),
+        loadTickets(),
+        loadCompletedTickets(),
+        loadAdminAccessRequests(),
+        loadSiteFiles()
+      ]);
     }
 
     async function loadSiteFiles() {
@@ -516,7 +1081,7 @@
         const row = document.createElement("li");
         row.className = "flex flex-col justify-between gap-2 rounded-lg border border-slate-200 p-3 sm:flex-row sm:items-center";
         const link = document.createElement("a");
-        link.className = "break-all text-sm font-medium text-[#075b96] underline";
+        link.className = "break-all text-sm font-medium text-[#102a43] underline";
         link.href = supabaseClient.storage.from("site-files").getPublicUrl(path).data.publicUrl;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -547,21 +1112,66 @@
       card.className = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm";
 
       const heading = document.createElement("div");
-      heading.className = "flex flex-col justify-between gap-1 sm:flex-row sm:items-center";
+      heading.className = "flex flex-col justify-between gap-3 sm:flex-row sm:items-center";
+      const summary = document.createElement("div");
+      summary.className = "min-w-0";
       const number = document.createElement("h4");
-      number.className = "font-bold text-[#075b96]";
+      number.className = "font-bold text-[#102a43]";
       number.textContent = ticket.ticket_number;
+      const requester = document.createElement("p");
+      requester.className = "text-sm text-slate-700";
+      requester.textContent = ticket.name;
       const created = document.createElement("time");
       created.className = "text-xs text-slate-500";
       created.dateTime = ticket.created_at;
       created.textContent = new Date(ticket.created_at).toLocaleString("es-EC");
-      heading.append(number, created);
+      const ticketStatus = document.createElement("span");
+      ticketStatus.className = "ml-2 inline-flex rounded-full bg-[#edf3f8] px-2.5 py-1 text-xs font-semibold text-[#102a43]";
+      ticketStatus.textContent = {
+        new: "Nuevo",
+        pending: "Pendiente",
+        in_progress: "En proceso",
+        resolved: "Resuelto"
+      }[ticket.status] || ticket.status;
+      summary.append(number, requester, created, ticketStatus);
+
+      const detailsPanel = document.createElement("div");
+      detailsPanel.id = `ticket-details-${ticket.id}`;
+      detailsPanel.className = "hidden mt-3 border-t border-slate-200 pt-3";
+      const headingActions = document.createElement("div");
+      headingActions.className = "flex flex-wrap gap-2";
+      const toggleDetails = document.createElement("button");
+      toggleDetails.type = "button";
+      toggleDetails.className = "rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-[#102a43] hover:bg-[#edf3f8]";
+      toggleDetails.setAttribute("aria-expanded", "false");
+      toggleDetails.setAttribute("aria-controls", detailsPanel.id);
+      toggleDetails.textContent = "Ver detalles";
+      toggleDetails.addEventListener("click", () => {
+        const isExpanded = toggleDetails.getAttribute("aria-expanded") === "true";
+        toggleDetails.setAttribute("aria-expanded", String(!isExpanded));
+        detailsPanel.classList.toggle("hidden", isExpanded);
+        toggleDetails.textContent = isExpanded ? "Ver detalles" : "Ocultar detalles";
+      });
+      const quickReply = document.createElement("button");
+      quickReply.type = "button";
+      quickReply.className = "rounded-lg bg-[#102a43] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1b4965]";
+      quickReply.textContent = "Responder";
+      quickReply.addEventListener("click", () => {
+        detailsPanel.classList.remove("hidden");
+        toggleDetails.setAttribute("aria-expanded", "true");
+        toggleDetails.textContent = "Ocultar detalles";
+        publicResponse.focus();
+        publicResponse.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      headingActions.append(toggleDetails, quickReply);
+      heading.append(summary, headingActions);
 
       const details = document.createElement("dl");
-      details.className = "mt-3 grid gap-2 text-sm sm:grid-cols-2";
+      details.className = "grid gap-2 text-sm sm:grid-cols-2";
       [
         ["Solicitante", ticket.name],
         ["Correo de contacto", ticket.contact_email],
+        ["Administrador asignado", ticket.assigned_admin_email || "Sin asignar"],
         ["Institución", ticket.school],
         ["Correo institucional afectado", ticket.institutional_email],
         ["Servicio", ticket.service],
@@ -573,7 +1183,7 @@
         term.textContent = label;
         const description = document.createElement("dd");
         description.className = "whitespace-pre-wrap break-words text-slate-800";
-        description.textContent = value;
+        description.textContent = value || "—";
         item.append(term, description);
         details.append(item);
       });
@@ -583,6 +1193,7 @@
       const status = document.createElement("select");
       status.className = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
       [
+        ["new", "Nuevo"],
         ["pending", "Pendiente"],
         ["in_progress", "En proceso"],
         ["resolved", "Resuelto"]
@@ -601,7 +1212,7 @@
       notes.value = ticket.resolution_notes || "";
       const save = document.createElement("button");
       save.type = "button";
-      save.className = "rounded-lg bg-[#075b96] px-4 py-2 text-sm font-semibold text-white hover:bg-[#087bb5]";
+      save.className = "rounded-lg bg-[#102a43] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1b4965]";
       save.textContent = "Guardar";
       save.addEventListener("click", async () => {
         save.disabled = true;
@@ -614,6 +1225,9 @@
             .select("id")
             .single();
           if (error || !data) throw error || new Error("No se encontró el ticket.");
+          ticket.status = status.value;
+          ticket.resolution_notes = notes.value.trim();
+          await Promise.all([loadTicketMetrics(), loadTickets(), loadCompletedTickets()]);
           ticketListStatus.textContent = `Se actualizó el ticket ${ticket.ticket_number}.`;
         } catch (error) {
           console.error(`No se pudo actualizar el ticket ${ticket.ticket_number}:`, error);
@@ -624,13 +1238,95 @@
         }
       });
       controls.append(status, notes, save);
-      card.append(heading, details, controls);
+
+      const responseSection = document.createElement("section");
+      responseSection.className = "mt-4 border-t border-slate-200 pt-4";
+      const responseLabel = document.createElement("label");
+      responseLabel.className = "block text-sm font-semibold text-slate-700";
+      responseLabel.textContent = "Respuesta para el docente (se enviará por correo)";
+      const publicResponse = document.createElement("textarea");
+      publicResponse.rows = 3;
+      publicResponse.maxLength = 2000;
+      publicResponse.value = ticket.admin_response || "";
+      publicResponse.placeholder = "Indica qué se revisó y si el problema quedó solucionado.";
+      publicResponse.className = "mt-1.5 w-full resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#102a43] focus:ring-2 focus:ring-[#d9e4ef]";
+      responseLabel.append(publicResponse);
+      const responseHelp = document.createElement("p");
+      responseHelp.className = "mt-1 text-xs text-slate-500";
+      responseHelp.textContent = "Cambia el estado a Pendiente, En proceso o Resuelto antes de enviar la respuesta.";
+      const responseStatus = document.createElement("p");
+      responseStatus.className = "mt-2 text-sm text-slate-600";
+      responseStatus.setAttribute("role", "status");
+      const sendResponse = document.createElement("button");
+      sendResponse.type = "button";
+      sendResponse.className = "mt-3 rounded-lg bg-[#102a43] px-4 py-2 font-semibold text-white hover:bg-[#1b4965]";
+      sendResponse.textContent = "Guardar y responder por correo";
+      sendResponse.addEventListener("click", async () => {
+        const message = publicResponse.value.trim();
+        if (!message) {
+          responseStatus.textContent = "Escribe una respuesta para el docente antes de enviarla.";
+          return;
+        }
+        if (status.value === "new") {
+          responseStatus.textContent = "Cambia el estado del ticket antes de responder.";
+          return;
+        }
+        sendResponse.disabled = true;
+        sendResponse.textContent = "Enviando...";
+        responseStatus.textContent = "Guardando la respuesta y enviando el correo...";
+        try {
+          const { data: savedTicket, error: saveError } = await supabaseClient
+            .from("support_tickets")
+            .update({ status: status.value, admin_response: message })
+            .eq("id", ticket.id)
+            .select("id")
+            .single();
+          if (saveError || !savedTicket) {
+            throw saveError || new Error("No se pudo guardar la respuesta.");
+          }
+
+          ticket.status = status.value;
+          ticket.admin_response = message;
+          await Promise.all([loadTickets(), loadCompletedTickets()]);
+          const { data: emailResult, error: emailError } = await supabaseClient.functions.invoke("respond-ticket", {
+            body: { ticketId: ticket.id }
+          });
+          await loadTicketMetrics();
+          if (emailError || emailResult?.emailSent !== true) {
+            console.error(`No se pudo enviar la respuesta del ticket ${ticket.ticket_number}:`, emailError);
+            responseStatus.textContent = `La respuesta quedó guardada, pero no se pudo enviar a ${ticket.contact_email}. Revisa el servicio de correo e inténtalo nuevamente.`;
+            ticketListStatus.textContent = responseStatus.textContent;
+            return;
+          }
+          responseStatus.textContent = `Respuesta enviada a ${ticket.contact_email}.`;
+          ticketListStatus.textContent = responseStatus.textContent;
+        } catch (error) {
+          console.error(`No se pudo guardar o enviar la respuesta del ticket ${ticket.ticket_number}:`, error);
+          responseStatus.textContent = "No se pudo guardar la respuesta. Verifica los permisos e inténtalo nuevamente.";
+        } finally {
+          sendResponse.disabled = false;
+          sendResponse.textContent = "Guardar y responder por correo";
+        }
+      });
+      responseSection.append(responseLabel, responseHelp, sendResponse, responseStatus);
+
+      const responseRecipient = document.createElement("p");
+      responseRecipient.className = "mb-2 text-xs text-slate-500";
+      responseRecipient.textContent = `Se enviará a: ${ticket.contact_email}`;
+      responseSection.insertBefore(responseRecipient, responseLabel);
+      detailsPanel.append(details, controls, responseSection);
+      card.append(heading, detailsPanel);
       return card;
     }
 
     document.querySelector("#open-admin").addEventListener("click", (event) => {
       lastFocusedElement = event.currentTarget;
       adminError.classList.add("hidden");
+      adminDashboard.classList.add("hidden");
+      adminRegister.classList.add("hidden");
+      adminLogin.classList.remove("hidden");
+      adminDialog.classList.remove("admin-fullscreen", "max-w-7xl");
+      adminDialog.classList.add("max-w-2xl");
       adminDialog.showModal();
       restoreAdminSession();
     });
@@ -645,6 +1341,72 @@
     document.querySelector("#close-admin").addEventListener("click", closeAdminDialog);
     adminDialog.addEventListener("click", (event) => {
       if (event.target === adminDialog) closeAdminDialog();
+    });
+
+    document.querySelector("#show-admin-register").addEventListener("click", () => {
+      adminError.classList.add("hidden");
+      adminLogin.classList.add("hidden");
+      adminRegister.classList.remove("hidden");
+      adminRegister.reset();
+      adminRegisterStatus.classList.add("hidden");
+    });
+
+    document.querySelector("#show-admin-login").addEventListener("click", () => {
+      adminRegister.classList.add("hidden");
+      adminLogin.classList.remove("hidden");
+      adminRegisterStatus.classList.add("hidden");
+    });
+
+    adminRegister.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      adminRegisterStatus.classList.add("hidden");
+      if (!supabaseClient) {
+        showAdminRegisterStatus("El registro de administradores aún no está conectado.", true);
+        return;
+      }
+      const formData = new FormData(adminRegister);
+      const email = formData.get("email").trim().toLowerCase();
+      const password = formData.get("password");
+      const { data: bootstrapAvailable, error: bootstrapError } = await supabaseClient.rpc("admin_bootstrap_available");
+      if (bootstrapError) {
+        showAdminRegisterStatus(bootstrapError.code === "PGRST202"
+          ? "Falta aplicar la migración de registro de administradores en Supabase. Revisa el README y vuelve a cargar la página."
+          : "No se pudo comprobar si ya existe un administrador. Inténtalo nuevamente más tarde.", true);
+        return;
+      }
+      if (!bootstrapAvailable && !email.endsWith("@educacion.gob.ec")) {
+        showAdminRegisterStatus("El administrador inicial ya está configurado. Usa el correo institucional terminado en @educacion.gob.ec.", true);
+        return;
+      }
+      if (password !== formData.get("passwordConfirmation")) {
+        showAdminRegisterStatus("Las contraseñas no coinciden.", true);
+        return;
+      }
+      const { data, error } = await supabaseClient.auth.signUp({ email, password });
+      if (error) {
+        if (error.code === "user_already_exists" || error.code === "email_exists") {
+          showExistingAdminAccount(email);
+          return;
+        }
+        showAdminRegisterStatus(error.code === "signup_disabled"
+          ? "Supabase tiene desactivados los registros. En Authentication > Settings, habilita los registros y vuelve a intentar."
+          : "No se pudo crear la cuenta. Verifica el correo y la contraseña e inténtalo nuevamente.", true);
+        return;
+      }
+      if (!data.user) {
+        showAdminRegisterStatus("No se pudo crear la cuenta. Verifica los datos e inténtalo nuevamente.", true);
+        return;
+      }
+      if (data.user.identities?.length === 0) {
+        showExistingAdminAccount(email);
+        return;
+      }
+      adminRegister.reset();
+      if (data.session) {
+        await requestAdminAccess();
+        return;
+      }
+      showAdminRegisterStatus("Cuenta creada. Confirma el correo que te enviamos y luego ingresa para enviar tu solicitud de acceso.");
     });
 
     adminLogin.addEventListener("submit", async (event) => {
@@ -665,15 +1427,34 @@
         return;
       }
       const { data: isAdmin, error: permissionError } = await supabaseClient.rpc("is_ticket_admin");
-      if (permissionError || isAdmin !== true) {
-        await supabaseClient.auth.signOut();
-        showAdminError("Esta cuenta no está autorizada para administrar tickets.");
+      if (permissionError) {
+        const { error: signOutError } = await supabaseClient.auth.signOut();
+        showAdminError(signOutError
+          ? "No se pudo verificar el permiso ni cerrar la sesión. Cierra sesión manualmente."
+          : "No se pudo verificar el permiso de administrador. Intenta nuevamente más tarde.");
+        return;
+      }
+      if (isAdmin !== true) {
+        await requestAdminAccess();
         return;
       }
       showAdminDashboard(data.user);
     });
 
-    document.querySelector("#refresh-tickets").addEventListener("click", loadTickets);
+    document.querySelector("#refresh-tickets").addEventListener("click", refreshAdminDashboard);
+    ticketSearch.addEventListener("input", renderTickets);
+    ticketFilter.addEventListener("change", () => {
+      showAdminPanel("tickets");
+      loadTickets();
+    });
+    ticketPanelButtons.forEach((button) => {
+      button.addEventListener("click", () => openTicketPanel(button.dataset.ticketStatus));
+    });
+    adminPanelButtons.forEach((button) => {
+      button.addEventListener("click", () => openAdminPanel(button.dataset.adminPanel));
+    });
+    loadMoreTicketsButton.addEventListener("click", () => loadTickets(true));
+    loadMoreCompletedTicketsButton.addEventListener("click", () => loadCompletedTickets(true));
     siteFileForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const files = Array.from(new FormData(siteFileForm).getAll("files")).filter((file) => file.size > 0);
@@ -719,10 +1500,21 @@
         ticketListStatus.textContent = "No se pudo cerrar la sesión. Intenta de nuevo.";
         return;
       }
+      showAdminPanel(null);
       adminDashboard.classList.add("hidden");
       adminLogin.classList.remove("hidden");
       adminLogin.reset();
+      adminDialog.classList.remove("admin-fullscreen", "max-w-7xl");
+      adminDialog.classList.add("max-w-2xl");
+      recentTickets = [];
+      completedTickets = [];
+      completedTicketCount = 0;
+      ticketsFullyLoaded = false;
+      completedTicketsFullyLoaded = false;
+      loadMoreTicketsButton.classList.add("hidden");
+      loadMoreCompletedTicketsButton.classList.add("hidden");
       ticketList.replaceChildren();
+      completedTicketList.replaceChildren();
     });
   </script>
 </body>

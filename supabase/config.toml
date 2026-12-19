@@ -1,2 +1,12 @@
+[auth]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
 [functions.create-ticket]
 verify_jwt = false
+
+[functions.respond-ticket]
+verify_jwt = true
