@@ -1,1 +1,729 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios TIC para docentes | Ecuador</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5" integrity="sha384-7t++RelBZUKYuVklRj4VH35EUtPrDekGESbbngrE48HnxerJNvab7Fb1W+QhFvNa" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+  <style>
+    #request-dialog {
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
 
+    dialog::backdrop {
+      background: rgb(2 6 23 / 60%);
+    }
+
+    @supports (height: 100dvh) {
+      #request-dialog {
+        max-height: calc(100dvh - 2rem);
+      }
+    }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-[#f7f8f5] text-slate-800">
+  <div class="h-1.5 bg-[linear-gradient(to_right,#075b96_0%,#075b96_70%,#f2bd52_70%,#f2bd52_100%)]" aria-hidden="true"></div>
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="#inicio" class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#075b96] focus:ring-offset-2">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#075b96] text-amber-300 shadow-sm">
+          <i class="fa-solid fa-book-open-reader text-xl" aria-hidden="true"></i>
+        </span>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#a66a00]">Portal para docentes</p>
+          <h1 class="text-base font-extrabold leading-tight text-[#075b96] sm:text-lg">Mesa de Servicios TIC</h1>
+        </div>
+      </a>
+      <nav aria-label="Navegación principal" class="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
+        <a href="#servicios" class="rounded-md hover:text-[#075b96] focus:outline-none focus:ring-2 focus:ring-[#075b96]">Servicios para docentes</a>
+        <a href="#orientacion" class="rounded-md hover:text-[#075b96] focus:outline-none focus:ring-2 focus:ring-[#075b96]">Cómo solicitar ayuda</a>
+      </nav>
+      <button type="button" data-open-request class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075b96] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#087bb5] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2">
+        <i class="fa-solid fa-headset" aria-hidden="true"></i><span>Solicitar apoyo</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="public-view" class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
+    <section id="inicio" aria-labelledby="hero-title" class="relative isolate overflow-hidden rounded-[2rem] bg-[#075b96] shadow-xl">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_15%,rgba(245,196,0,0.24),transparent_28%),linear-gradient(120deg,#075b96,#087bb5)]" aria-hidden="true"></div>
+      <div class="grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:px-14 lg:py-16">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-200">
+            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Acompañamiento para docentes
+          </span>
+          <h2 id="hero-title" class="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">Tu vocación enseña. Nosotros te apoyamos con la tecnología.</h2>
+          <p class="mt-5 max-w-xl text-base leading-7 text-blue-100 sm:text-lg">Un espacio de soporte pensado para quienes enseñan: reporta inconvenientes con tu correo institucional, AMIE, SIEE, equipos o conectividad.</p>
+          <button type="button" data-open-request class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-bold text-[#075b96] shadow-lg transition hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#075b96] sm:w-auto">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Crear solicitud de soporte
+            <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+          </button>
+          <p class="mt-4 flex items-center gap-2 text-sm text-blue-100">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> No compartas contraseñas ni códigos de acceso.
+          </p>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md">
+          <div class="absolute -right-4 -top-5 h-24 w-24 rounded-full bg-amber-300/30 blur-2xl" aria-hidden="true"></div>
+          <div class="relative rounded-3xl border border-white/20 bg-white/10 p-5 shadow-2xl backdrop-blur-sm sm:p-7">
+            <div class="flex items-center gap-4">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-300 text-2xl text-[#075b96]">
+                <i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i>
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-blue-100">Herramientas para tu jornada</p>
+                <h3 class="text-xl font-extrabold text-white">Aula conectada</h3>
+              </div>
+            </div>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <i class="fa-solid fa-envelope text-xl text-amber-200" aria-hidden="true"></i>
+                <p class="mt-3 text-sm font-bold text-white">Correo docente</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <i class="fa-solid fa-laptop-file text-xl text-amber-200" aria-hidden="true"></i>
+                <p class="mt-3 text-sm font-bold text-white">Plataformas educativas</p>
+              </div>
+              <div class="col-span-2 flex items-center justify-between rounded-2xl bg-white p-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#a66a00]">Apoyo TIC</p>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Para que puedas enfocarte en enseñar.</p>
+                </div>
+                <i class="fa-solid fa-book-open text-2xl text-[#075b96]" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" aria-labelledby="services-title" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#a66a00]">Recursos de tu labor docente</p>
+        <h2 id="services-title" class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">¿Con qué herramienta necesitas ayuda?</h2>
+        <p class="mt-3 text-base leading-7 text-slate-600">Cuéntanos qué servicio está afectando tu trabajo en la institución educativa.</p>
+      </div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-xl text-[#075b96]"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+          <h3 class="mt-4 font-bold text-slate-900">Correo institucional</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Reporta problemas de acceso o funcionamiento de tu cuenta docente.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-xl text-[#a66a00]"><i class="fa-solid fa-school" aria-hidden="true"></i></span>
+          <h3 class="mt-4 font-bold text-slate-900">AMIE</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Solicita orientación ante inconvenientes con el sistema.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-700"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></span>
+          <h3 class="mt-4 font-bold text-slate-900">SIEE</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Cuéntanos si tienes dificultades al ingresar o usar la plataforma.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-xl text-violet-700"><i class="fa-solid fa-computer" aria-hidden="true"></i></span>
+          <h3 class="mt-4 font-bold text-slate-900">Equipos y conectividad</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Describe problemas técnicos que dificultan tus actividades de clase.</p>
+        </article>
+      </div>
+      <div class="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#eaf1f5] p-5 sm:flex-row sm:px-7">
+        <p class="text-sm leading-6 text-slate-700"><strong>¿Necesitas ayuda con otro servicio?</strong> También puedes describirlo en la solicitud.</p>
+        <button type="button" data-open-request class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#075b96] px-4 py-2.5 text-sm font-bold text-[#075b96] transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#075b96] sm:w-auto">
+          <i class="fa-solid fa-message" aria-hidden="true"></i> Contar mi inconveniente
+        </button>
+      </div>
+    </section>
+
+    <section id="orientacion" aria-labelledby="guidance-title" class="mb-12 rounded-3xl bg-[#fff7e6] px-5 py-8 sm:mb-16 sm:px-8 sm:py-10">
+      <div class="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-center">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#a66a00]">Una solicitud clara ayuda más</p>
+          <h2 id="guidance-title" class="mt-3 text-2xl font-extrabold text-slate-900">Cuéntanos lo que pasa en tu jornada.</h2>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-2xl bg-white p-4">
+            <span class="text-sm font-extrabold text-[#075b96]">01</span>
+            <p class="mt-2 text-sm leading-6 text-slate-700">Indica la institución educativa donde trabajas.</p>
+          </div>
+          <div class="rounded-2xl bg-white p-4">
+            <span class="text-sm font-extrabold text-[#075b96]">02</span>
+            <p class="mt-2 text-sm leading-6 text-slate-700">Escribe el correo institucional que presenta la falla.</p>
+          </div>
+          <div class="rounded-2xl bg-white p-4">
+            <span class="text-sm font-extrabold text-[#075b96]">03</span>
+            <p class="mt-2 text-sm leading-6 text-slate-700">Describe qué ocurre, desde cuándo y en qué dispositivo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-sm text-slate-500 sm:flex-row sm:px-6">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-graduation-cap text-[#075b96]" aria-hidden="true"></i>
+        <span>Mesa de Servicios TIC · Acompañamiento a docentes</span>
+      </div>
+      <button type="button" id="open-admin" class="rounded-lg px-3 py-2 font-semibold text-[#075b96] hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-[#075b96]">Acceso para administradores</button>
+    </div>
+  </footer>
+
+  <dialog id="request-dialog" aria-labelledby="dialog-title" class="m-auto w-[calc(100%_-_2rem)] max-w-2xl rounded-2xl p-0 text-slate-800 shadow-2xl">
+    <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-7">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-[#a66a00]">Mesa de Servicios TIC</p>
+        <h2 id="dialog-title" class="mt-1 text-xl font-extrabold text-[#075b96]">Crear una solicitud</h2>
+      </div>
+      <button type="button" id="close-dialog" aria-label="Cerrar formulario" class="rounded-lg px-3 py-2 text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#075b96]">&times;</button>
+    </div>
+
+    <form id="request-form" class="space-y-4 px-5 py-5 sm:px-7">
+      <p class="text-sm leading-6 text-slate-600">Completa tus datos y describe el inconveniente para registrar la solicitud.</p>
+      <p id="request-error" class="hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+        <span id="request-error-text"></span>
+        <a id="manual-email-fallback" class="ml-1 hidden font-semibold underline" href="#">Preparar correo manual</a>
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block text-sm font-semibold text-slate-700">
+          Nombre completo
+          <input name="name" autocomplete="name" required maxlength="100" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+        </label>
+        <label class="block text-sm font-semibold text-slate-700">
+          Correo electrónico
+          <input name="email" type="email" autocomplete="email" required maxlength="254" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+        </label>
+      </div>
+      <label class="block text-sm font-semibold text-slate-700">
+        Institución educativa
+        <input name="school" autocomplete="organization" required maxlength="150" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+      </label>
+      <label class="block text-sm font-semibold text-slate-700">
+        Correo institucional afectado
+        <input name="institutionalEmail" type="email" autocomplete="username" required maxlength="254" aria-describedby="institutional-email-help" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+        <span id="institutional-email-help" class="mt-1 block font-normal text-slate-500">Ingresa la cuenta institucional que presenta el inconveniente.</span>
+      </label>
+      <label class="block text-sm font-semibold text-slate-700">
+        Servicio relacionado
+        <select name="service" required class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+          <option value="">Selecciona un servicio</option>
+          <option>Correo institucional</option>
+          <option>AMIE</option>
+          <option>SIEE</option>
+          <option>Equipo o conectividad</option>
+          <option>Otro servicio TIC</option>
+        </select>
+      </label>
+      <label class="block text-sm font-semibold text-slate-700">
+        Describe el requerimiento
+        <textarea name="description" required minlength="10" maxlength="1500" rows="4" placeholder="Indica qué sucede y desde cuándo. No incluyas contraseñas." class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100"></textarea>
+      </label>
+      <p class="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
+        Usa un correo de contacto al que tengas acceso. Nunca compartas contraseñas ni códigos de acceso.
+      </p>
+      <div class="flex flex-col-reverse justify-end gap-3 pt-1 sm:flex-row">
+        <button type="button" id="cancel-dialog" class="rounded-lg border border-slate-300 px-4 py-2.5 font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400">Cancelar</button>
+        <button type="submit" id="submit-request" class="rounded-lg bg-[#075b96] px-5 py-2.5 font-semibold text-white hover:bg-[#087bb5] focus:outline-none focus:ring-2 focus:ring-[#075b96] focus:ring-offset-2">Crear ticket</button>
+      </div>
+    </form>
+
+    <section id="success-message" class="hidden px-5 py-8 text-center sm:px-7" aria-live="polite">
+      <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-2xl text-[#075b96]" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+      <h3 class="mt-4 text-xl font-bold text-slate-900">Solicitud registrada</h3>
+      <p class="mt-2 text-sm text-slate-600">Tu número de ticket es:</p>
+      <p id="ticket-number" class="mt-2 text-2xl font-extrabold text-[#075b96]"></p>
+      <p id="ticket-email-status" class="mt-2 text-sm text-slate-600"></p>
+      <button type="button" id="finish-dialog" class="mt-6 rounded-lg bg-[#075b96] px-5 py-2.5 font-semibold text-white hover:bg-[#087bb5] focus:outline-none focus:ring-2 focus:ring-[#075b96] focus:ring-offset-2">Entendido</button>
+    </section>
+  </dialog>
+
+  <dialog id="admin-dialog" aria-labelledby="admin-dialog-title" class="m-auto w-[calc(100%_-_2rem)] max-w-4xl rounded-2xl p-0 text-slate-800 shadow-2xl">
+    <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-7">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-[#a66a00]">Área restringida</p>
+        <h2 id="admin-dialog-title" class="mt-1 text-xl font-extrabold text-[#075b96]">Administración de tickets</h2>
+      </div>
+      <button type="button" id="close-admin" aria-label="Cerrar administración" class="rounded-lg px-3 py-2 text-xl leading-none text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#075b96]">&times;</button>
+    </div>
+
+    <div class="max-h-[calc(100vh_-_7rem)] overflow-y-auto p-5 sm:p-7">
+      <form id="admin-login" class="mx-auto max-w-md space-y-4">
+        <p class="text-sm leading-6 text-slate-600">Inicia sesión con la cuenta autorizada para consultar y actualizar solicitudes.</p>
+        <p id="admin-error" class="hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800" role="alert"></p>
+        <label class="block text-sm font-semibold text-slate-700">
+          Correo administrador
+          <input name="email" type="email" autocomplete="username" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+        </label>
+        <label class="block text-sm font-semibold text-slate-700">
+          Contraseña
+          <input name="password" type="password" autocomplete="current-password" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-[#075b96] focus:ring-2 focus:ring-blue-100">
+        </label>
+        <button type="submit" class="w-full rounded-lg bg-[#075b96] px-5 py-2.5 font-semibold text-white hover:bg-[#087bb5] focus:outline-none focus:ring-2 focus:ring-[#075b96] focus:ring-offset-2">Ingresar</button>
+      </form>
+
+      <section id="admin-dashboard" class="hidden">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Solicitudes recibidas</h3>
+            <p id="admin-account" class="text-sm text-slate-600"></p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="refresh-tickets" class="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50">Actualizar</button>
+            <button type="button" id="admin-signout" class="rounded-lg bg-slate-100 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-200">Salir</button>
+          </div>
+        </div>
+        <p id="ticket-list-status" class="mt-4 text-sm text-slate-600" role="status"></p>
+        <div id="ticket-list" class="mt-4 space-y-3"></div>
+        <section class="mt-8 border-t border-slate-200 pt-6">
+          <h3 class="text-lg font-bold text-slate-900">Archivos públicos del sitio</h3>
+          <p class="mt-1 text-sm leading-6 text-slate-600">Los archivos de esta carpeta serán públicos. No subas solicitudes, datos personales ni contraseñas.</p>
+          <form id="site-file-form" class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input name="files" type="file" multiple webkitdirectory class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            <button type="submit" id="upload-site-files" class="rounded-lg bg-[#075b96] px-4 py-2.5 font-semibold text-white hover:bg-[#087bb5]">Subir archivos</button>
+          </form>
+          <p id="site-file-status" class="mt-2 text-sm text-slate-600" role="status"></p>
+          <ul id="site-file-list" class="mt-3 space-y-2"></ul>
+        </section>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js" integrity="sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ" crossorigin="anonymous"></script>
+  <script>
+    const SUPABASE_URL = "https://arbraofzsumgwnvkckwd.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_GzAnZ8R-t6oPYnVkJ5UZrA_P8DzZnjK";
+    const supportEmail = "jonathan.cunuhay0041@utc.edu.ec";
+    const supabaseClient = SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY && window.supabase?.createClient
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    const requestDialog = document.querySelector("#request-dialog");
+    const requestForm = document.querySelector("#request-form");
+    const successMessage = document.querySelector("#success-message");
+    const requestError = document.querySelector("#request-error");
+    const requestErrorText = document.querySelector("#request-error-text");
+    const manualEmailFallback = document.querySelector("#manual-email-fallback");
+    const submitRequestButton = document.querySelector("#submit-request");
+    const ticketNumberLabel = document.querySelector("#ticket-number");
+    const ticketEmailStatus = document.querySelector("#ticket-email-status");
+    let lastFocusedElement;
+
+    const adminDialog = document.querySelector("#admin-dialog");
+    const adminLogin = document.querySelector("#admin-login");
+    const adminDashboard = document.querySelector("#admin-dashboard");
+    const adminError = document.querySelector("#admin-error");
+    const ticketList = document.querySelector("#ticket-list");
+    const ticketListStatus = document.querySelector("#ticket-list-status");
+    const adminAccount = document.querySelector("#admin-account");
+    const siteFileForm = document.querySelector("#site-file-form");
+    const siteFileStatus = document.querySelector("#site-file-status");
+    const siteFileList = document.querySelector("#site-file-list");
+
+    function showRequestError(message, fallbackUrl = "") {
+      requestErrorText.textContent = message;
+      requestError.classList.remove("hidden");
+      manualEmailFallback.classList.toggle("hidden", !fallbackUrl);
+      if (fallbackUrl) manualEmailFallback.href = fallbackUrl;
+    }
+
+    function openRequestDialog(event) {
+      lastFocusedElement = event.currentTarget;
+      requestForm.classList.remove("hidden");
+      successMessage.classList.add("hidden");
+      requestError.classList.add("hidden");
+      manualEmailFallback.classList.add("hidden");
+      requestForm.reset();
+      requestDialog.showModal();
+      requestForm.elements.name.focus();
+    }
+
+    function closeRequestDialog() {
+      requestDialog.close();
+    }
+
+    requestDialog.addEventListener("close", () => {
+      if (lastFocusedElement) lastFocusedElement.focus();
+    });
+
+    function createManualMailto(formData) {
+      const subject = `Solicitud de soporte TIC: ${formData.get("service")}`;
+      const body = [
+        "Solicitud de soporte TIC (envío manual; todavía no hay número de ticket)",
+        "",
+        `Nombre: ${formData.get("name").trim()}`,
+        `Correo de contacto: ${formData.get("email").trim()}`,
+        `Institución educativa: ${formData.get("school").trim()}`,
+        `Correo institucional afectado: ${formData.get("institutionalEmail").trim()}`,
+        `Servicio: ${formData.get("service")}`,
+        "",
+        "Descripción:",
+        formData.get("description").trim()
+      ].join("\n");
+      return `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    document.querySelectorAll("[data-open-request]").forEach((button) => {
+      button.addEventListener("click", openRequestDialog);
+    });
+
+    document.querySelector("#close-dialog").addEventListener("click", closeRequestDialog);
+    document.querySelector("#cancel-dialog").addEventListener("click", closeRequestDialog);
+    document.querySelector("#finish-dialog").addEventListener("click", closeRequestDialog);
+
+    requestDialog.addEventListener("click", (event) => {
+      if (event.target === requestDialog) closeRequestDialog();
+    });
+
+    requestForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      requestError.classList.add("hidden");
+      const formData = new FormData(requestForm);
+      if (!supabaseClient) {
+        showRequestError(
+          "El registro de tickets aún no está conectado; el envío manual no generará un número de ticket.",
+          createManualMailto(formData)
+        );
+        return;
+      }
+
+      const originalLabel = submitRequestButton.textContent;
+      submitRequestButton.disabled = true;
+      submitRequestButton.textContent = "Registrando...";
+      try {
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/create-ticket`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: formData.get("name").trim(),
+            email: formData.get("email").trim(),
+            school: formData.get("school").trim(),
+            institutionalEmail: formData.get("institutionalEmail").trim(),
+            service: formData.get("service"),
+            description: formData.get("description").trim()
+          })
+        });
+        const result = await response.json();
+        if (result.ticketNumber) {
+          ticketNumberLabel.textContent = result.ticketNumber;
+          ticketEmailStatus.textContent = result.emailSent
+            ? `Enviamos la confirmación a ${formData.get("email").trim()}.`
+            : "El ticket quedó registrado, pero no se pudo enviar el correo. Contacta al administrador con este número.";
+          requestForm.classList.add("hidden");
+          successMessage.classList.remove("hidden");
+          return;
+        }
+        throw new Error(result.error || "No se pudo registrar la solicitud.");
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Ocurrió un error al registrar la solicitud.";
+        showRequestError(
+          `${message} Si el registro automático no está disponible, puedes enviarla manualmente; ese envío no genera número de ticket.`,
+          createManualMailto(formData)
+        );
+      } finally {
+        submitRequestButton.disabled = false;
+        submitRequestButton.textContent = originalLabel;
+      }
+    });
+
+    function showAdminError(message) {
+      adminError.textContent = message;
+      adminError.classList.remove("hidden");
+    }
+
+    function showAdminDashboard(user) {
+      adminLogin.classList.add("hidden");
+      adminDashboard.classList.remove("hidden");
+      adminAccount.textContent = user.email;
+      loadTickets();
+      loadSiteFiles();
+    }
+
+    async function restoreAdminSession() {
+      if (!supabaseClient) {
+        showAdminError("El acceso de administradores aún no está conectado.");
+        return;
+      }
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) {
+        showAdminError("No se pudo comprobar la sesión. Intenta ingresar nuevamente.");
+        return;
+      }
+      const user = data.session?.user;
+      if (user) {
+        const { data: isAdmin, error: permissionError } = await supabaseClient.rpc("is_ticket_admin");
+        if (!permissionError && isAdmin === true) {
+          showAdminDashboard(user);
+          return;
+        }
+        await supabaseClient.auth.signOut();
+        adminLogin.classList.remove("hidden");
+        showAdminError("Esta cuenta no está autorizada para administrar tickets.");
+      }
+    }
+
+    async function loadTickets() {
+      ticketList.replaceChildren();
+      ticketListStatus.textContent = "Cargando solicitudes...";
+      const { data, error } = await supabaseClient
+        .from("support_tickets")
+        .select("id, ticket_number, name, contact_email, school, institutional_email, service, description, status, resolution_notes, created_at")
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (error) {
+        ticketListStatus.textContent = "No se pudieron cargar las solicitudes. Verifica que tu cuenta esté autorizada.";
+        return;
+      }
+      if (!data.length) {
+        ticketListStatus.textContent = "Todavía no hay solicitudes.";
+        return;
+      }
+      ticketListStatus.textContent = `${data.length} solicitudes recientes`;
+      data.forEach((ticket) => ticketList.append(createTicketCard(ticket)));
+    }
+
+    async function loadSiteFiles() {
+      siteFileList.replaceChildren();
+      siteFileStatus.textContent = "Cargando archivos...";
+      try {
+        await appendSiteFiles("");
+        siteFileStatus.textContent = siteFileList.childElementCount
+          ? `${siteFileList.childElementCount} archivos públicos`
+          : "No hay archivos cargados.";
+      } catch (error) {
+        console.error("No se pudieron cargar los archivos del sitio:", error);
+        siteFileStatus.textContent = "No se pudieron cargar los archivos. Verifica los permisos de almacenamiento.";
+      }
+    }
+
+    async function appendSiteFiles(folder) {
+      const { data, error } = await supabaseClient.storage.from("site-files").list(folder, {
+        limit: 100,
+        sortBy: { column: "name", order: "asc" }
+      });
+      if (error) throw error;
+
+      for (const item of data) {
+        const path = folder ? `${folder}/${item.name}` : item.name;
+        if (item.id === null) {
+          await appendSiteFiles(path);
+          continue;
+        }
+
+        const row = document.createElement("li");
+        row.className = "flex flex-col justify-between gap-2 rounded-lg border border-slate-200 p-3 sm:flex-row sm:items-center";
+        const link = document.createElement("a");
+        link.className = "break-all text-sm font-medium text-[#075b96] underline";
+        link.href = supabaseClient.storage.from("site-files").getPublicUrl(path).data.publicUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = path;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "self-start rounded-lg px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50 sm:self-auto";
+        remove.textContent = "Eliminar";
+        remove.addEventListener("click", async () => {
+          remove.disabled = true;
+          try {
+            const { error: removeError } = await supabaseClient.storage.from("site-files").remove([path]);
+            if (removeError) throw removeError;
+            await loadSiteFiles();
+          } catch (error) {
+            console.error(`No se pudo eliminar ${path}:`, error);
+            siteFileStatus.textContent = `No se pudo eliminar ${path}.`;
+            remove.disabled = false;
+          }
+        });
+        row.append(link, remove);
+        siteFileList.append(row);
+      }
+    }
+
+    function createTicketCard(ticket) {
+      const card = document.createElement("article");
+      card.className = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm";
+
+      const heading = document.createElement("div");
+      heading.className = "flex flex-col justify-between gap-1 sm:flex-row sm:items-center";
+      const number = document.createElement("h4");
+      number.className = "font-bold text-[#075b96]";
+      number.textContent = ticket.ticket_number;
+      const created = document.createElement("time");
+      created.className = "text-xs text-slate-500";
+      created.dateTime = ticket.created_at;
+      created.textContent = new Date(ticket.created_at).toLocaleString("es-EC");
+      heading.append(number, created);
+
+      const details = document.createElement("dl");
+      details.className = "mt-3 grid gap-2 text-sm sm:grid-cols-2";
+      [
+        ["Solicitante", ticket.name],
+        ["Correo de contacto", ticket.contact_email],
+        ["Institución", ticket.school],
+        ["Correo institucional afectado", ticket.institutional_email],
+        ["Servicio", ticket.service],
+        ["Descripción", ticket.description]
+      ].forEach(([label, value]) => {
+        const item = document.createElement("div");
+        const term = document.createElement("dt");
+        term.className = "font-semibold text-slate-600";
+        term.textContent = label;
+        const description = document.createElement("dd");
+        description.className = "whitespace-pre-wrap break-words text-slate-800";
+        description.textContent = value;
+        item.append(term, description);
+        details.append(item);
+      });
+
+      const controls = document.createElement("div");
+      controls.className = "mt-4 grid gap-3 sm:grid-cols-[1fr_2fr_auto]";
+      const status = document.createElement("select");
+      status.className = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
+      [
+        ["pending", "Pendiente"],
+        ["in_progress", "En proceso"],
+        ["resolved", "Resuelto"]
+      ].forEach(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        option.selected = ticket.status === value;
+        status.append(option);
+      });
+      const notes = document.createElement("textarea");
+      notes.rows = 2;
+      notes.maxLength = 2000;
+      notes.placeholder = "Notas de resolución para uso interno";
+      notes.className = "resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm";
+      notes.value = ticket.resolution_notes || "";
+      const save = document.createElement("button");
+      save.type = "button";
+      save.className = "rounded-lg bg-[#075b96] px-4 py-2 text-sm font-semibold text-white hover:bg-[#087bb5]";
+      save.textContent = "Guardar";
+      save.addEventListener("click", async () => {
+        save.disabled = true;
+        save.textContent = "Guardando...";
+        try {
+          const { data, error } = await supabaseClient
+            .from("support_tickets")
+            .update({ status: status.value, resolution_notes: notes.value.trim() })
+            .eq("id", ticket.id)
+            .select("id")
+            .single();
+          if (error || !data) throw error || new Error("No se encontró el ticket.");
+          ticketListStatus.textContent = `Se actualizó el ticket ${ticket.ticket_number}.`;
+        } catch (error) {
+          console.error(`No se pudo actualizar el ticket ${ticket.ticket_number}:`, error);
+          ticketListStatus.textContent = "No se pudo actualizar el ticket. Comprueba los permisos y vuelve a intentar.";
+        } finally {
+          save.disabled = false;
+          save.textContent = "Guardar";
+        }
+      });
+      controls.append(status, notes, save);
+      card.append(heading, details, controls);
+      return card;
+    }
+
+    document.querySelector("#open-admin").addEventListener("click", (event) => {
+      lastFocusedElement = event.currentTarget;
+      adminError.classList.add("hidden");
+      adminDialog.showModal();
+      restoreAdminSession();
+    });
+
+    function closeAdminDialog() {
+      adminDialog.close();
+    }
+
+    adminDialog.addEventListener("close", () => {
+      if (lastFocusedElement) lastFocusedElement.focus();
+    });
+    document.querySelector("#close-admin").addEventListener("click", closeAdminDialog);
+    adminDialog.addEventListener("click", (event) => {
+      if (event.target === adminDialog) closeAdminDialog();
+    });
+
+    adminLogin.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      adminError.classList.add("hidden");
+      if (!supabaseClient) {
+        showAdminError("El acceso de administradores aún no está conectado.");
+        return;
+      }
+      const formData = new FormData(adminLogin);
+      const email = formData.get("email").trim().toLowerCase();
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password: formData.get("password")
+      });
+      if (error || !data.user) {
+        showAdminError("No se pudo iniciar sesión. Revisa tus datos o solicita acceso al administrador.");
+        return;
+      }
+      const { data: isAdmin, error: permissionError } = await supabaseClient.rpc("is_ticket_admin");
+      if (permissionError || isAdmin !== true) {
+        await supabaseClient.auth.signOut();
+        showAdminError("Esta cuenta no está autorizada para administrar tickets.");
+        return;
+      }
+      showAdminDashboard(data.user);
+    });
+
+    document.querySelector("#refresh-tickets").addEventListener("click", loadTickets);
+    siteFileForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const files = Array.from(new FormData(siteFileForm).getAll("files")).filter((file) => file.size > 0);
+      if (!files.length) {
+        siteFileStatus.textContent = "Selecciona al menos un archivo.";
+        return;
+      }
+
+      const uploadButton = document.querySelector("#upload-site-files");
+      uploadButton.disabled = true;
+      siteFileStatus.textContent = `Subiendo ${files.length} archivos...`;
+      const failures = [];
+      try {
+        for (const file of files) {
+          const relativePath = file.webkitRelativePath || "";
+          const path = relativePath ? relativePath.split("/").slice(1).join("/") || file.name : file.name;
+          const { error } = await supabaseClient.storage.from("site-files").upload(path, file, {
+            upsert: true,
+            contentType: file.type || "application/octet-stream"
+          });
+          if (error) failures.push(path);
+        }
+      } catch (error) {
+        console.error("No se pudieron subir los archivos del sitio:", error);
+        failures.push("Error de conexión");
+      } finally {
+        uploadButton.disabled = false;
+      }
+      if (!failures.length) {
+        siteFileForm.reset();
+      }
+      await loadSiteFiles();
+      if (failures.length) {
+        siteFileStatus.textContent = `No se pudieron subir: ${failures.join(", ")}.`;
+      } else {
+        siteFileStatus.textContent = "Archivos subidos.";
+      }
+    });
+
+    document.querySelector("#admin-signout").addEventListener("click", async () => {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        ticketListStatus.textContent = "No se pudo cerrar la sesión. Intenta de nuevo.";
+        return;
+      }
+      adminDashboard.classList.add("hidden");
+      adminLogin.classList.remove("hidden");
+      adminLogin.reset();
+      ticketList.replaceChildren();
+    });
+  </script>
+</body>
+</html>

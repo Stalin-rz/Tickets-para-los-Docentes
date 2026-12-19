@@ -1,0 +1,2 @@
+[functions.create-ticket]
+verify_jwt = false
